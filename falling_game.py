@@ -1,5 +1,4 @@
 # Example file showing a basic pygame "game loop"
-
 import pygame
 import random
 # pygame setup
@@ -31,22 +30,17 @@ while running:
     screen.fill((255, 255, 255)) #white background
     pygame.draw.rect(screen, (0, 0, 0), player) #draw the player as a black square
 
-    for block in blocks:
-        block.y += block_speed
-        if block.y > height:
-            block.x = random.randint(0, width - block_size)
-            block.y = 0
-        pygame.draw.rect(screen, (255, 0, 0), block) #draw the enemy as a red square
-        block_speed += 1
-
-        
     keys = pygame.key.get_pressed() #checking pressed keys
     if keys[pygame.K_LEFT] and player.x > 0: #move left
-        player.x -= 5
-    if keys[pygame.K_RIGHT] and player.x < 1230: #move right
-        player.x += 5       
+        player.x -= player_speed
+    if keys[pygame.K_RIGHT] and player.x < width - player_size: #move right
+        player.x += player_speed       
 
-    
+    for block in blocks:
+        if player.colliderect(block):
+            game_over_text = pygame.font.SysFont(None, 100).render("Game Over", True, (255, 0, 0))
+            screen.blit(game_over_text, (width // 2 - game_over_text.get_width() // 2, height // 2 - game_over_text.get_height() // 2))
+            running = False
     # print("this is player.x location")
     # print(player.x)
     # RENDER YOUR GAME HERE
